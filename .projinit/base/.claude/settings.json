@@ -1,0 +1,39 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && uvx --from git+https://github.com/qazcdesnu/ProjInit@v0.15.0 projinit context",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && uvx --from git+https://github.com/qazcdesnu/ProjInit@v0.15.0 projinit check --hook post-edit",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && uvx --from git+https://github.com/qazcdesnu/ProjInit@v0.15.0 projinit check --hook stop",
+            "timeout": 180,
+            "statusMessage": "Running verification checks"
+          }
+        ]
+      }
+    ]
+  }
+}
