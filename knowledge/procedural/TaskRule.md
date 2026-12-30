@@ -47,14 +47,15 @@ The states in these three documents must always match. The exception is a light 
 
 ### 4.1 Start
 
-`uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.0.0 projinit task start <task ID>` does steps 2 and 3 ([record commands](VerificationTools.md#19-record-commands)). If you cannot use the command, do them by hand.
+`uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.1.0 projinit task start <task ID>` does steps 2 and 3 ([record commands](VerificationTools.md#19-record-commands)). If you cannot use the command, do them by hand.
 
-1. Make a [task branch](PullRequestRule.md#1-branches) (from the latest unmerged task branch or from `main`). If the [PR unit](PullRequestRule.md#6-pr-unit) is the milestone and the branch of that milestone exists, keep going on that branch. If you can push only to a branch the environment gave you (for example `claude/…` in a cloud session), do not make a new branch; work on that one ([branches in the PR rules](PullRequestRule.md#1-branches)).
+1. Make a [task branch](PullRequestRule.md#1-branches) (from the latest unmerged task branch or from `main`). If the [PR unit](PullRequestRule.md#6-pr-unit) is the milestone and the branch of that milestone exists, keep going on that branch. If you can push only to a branch the environment gave you (for example `claude/…` in a cloud session), do not make a new branch; work on that one.
 2. In the roadmap (or the issues), change the line from `[ ]` to `[~]`.
 3. Add an entry in the [5. Record format](#5-record-format) to [Ongoing](../episodic/Ongoing.md) and write the plan.
-   - Find and read the related material among the references named at session start and in the [reference list](../semantic/Reference.md "optional"), and write their paths as inline code on the `References` line ("None" if there are none, "local material" for local material with a sensitive name). Material can be deleted and records cannot be changed, so do not link it ([how to use in the material folder rules](MaterialRule.md#34-how-to-use)).
+   - Find and read the related material among the references named at session start and in the [reference list](../semantic/Reference.md "optional"), and write their paths as inline code on the `References` line ("None" if there are none, "local material" for local material with a sensitive name). Material can be deleted and records cannot be changed, so do not link it.
 4. Read the valid items of the [facts list](../semantic/Facts.md "optional"), and find past decisions and events related to this task with the `recall` skill ([4.16 Procedure skills](#416-procedure-skills)). Do not plan against a decision you found; if it must change, ask the user.
 5. If the detailed design document it rests on does not exist, write it first. For code work, make stubs of the symbols to build, and turn only the symbols that now have stubs into code pointer links. The steps are in the [code rules](CodeRule.md#1-documents-first-steps).
+6. If the agent you are is not in `agents` in `projinit.toml`, its skills and hooks are missing. Tell the user and suggest adding it (`projinit help agents`).
 
 ### 4.2 Progress
 
@@ -65,7 +66,7 @@ The states in these three documents must always match. The exception is a light 
 
 ### 4.3 Finishing
 
-`uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.0.0 projinit task done <task ID> --result <result> --facts <facts list step> --canon <merge into the source documents>` does steps 1 to 6. It moves the record only after all checks pass, and if that closes the milestone it also does [4.7 archiving](#47-archiving-done-records). Commit and PR (step 7) are done apart.
+`uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.1.0 projinit task done <task ID> --result <result> --facts <facts list step> --canon <merge into the source documents>` does steps 1 to 6. It moves the record only after all checks pass, and if that closes the milestone it also does [4.7 archiving](#47-archiving-done-records). Commit and PR (step 7) are done apart.
 
 1. Pass all of the [verification tools](VerificationTools.md).
 2. Move the ongoing entry to the top of [Done](../episodic/Done.md) and fill in the finish date, the result and the verification result. Do not change or drop lines; only add.
@@ -77,7 +78,7 @@ The states in these three documents must always match. The exception is a light 
 
 ### 4.4 Cancelling and handing over
 
-- Do not delete an ongoing record or the line of a task you decided not to do. Cancelling (`uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.0.0 projinit task cancel <task ID> --reason <reason>`) adds `(Cancelled)` at the end of the line, changes it to `[x]`, and moves the record to Done with the reason.
+- Do not delete an ongoing record or the line of a task you decided not to do. Cancelling (`uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.1.0 projinit task cancel <task ID> --reason <reason>`) adds `(Cancelled)` at the end of the line, changes it to `[x]`, and moves the record to Done with the reason.
 - If another task handles an issue (moved to a roadmap task, or inside another task in progress), write `- Linked task: <task ID>` under the issue. That issue has no record of its own and keeps the same state as the linked task. What was done goes in the record of the linked task, and the issue ID goes in its `Related issues` field.
 
 ### 4.5 Keeping records
@@ -106,7 +107,7 @@ If fixing one typo means filling every section of an ongoing and done record, th
 
 **Handling**
 
-With the commands, register it with `uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.0.0 projinit issue add <title> --light <result>` and close it with `issue done <issue ID>` when done.
+With the commands, register it with `uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.1.0 projinit issue add <title> --light <result>` and close it with `issue done <issue ID>` when done.
 
 1. Register the issue line as `[ ]`, with a `  - Light: <one-line result>` line under it. The result says in one sentence what was fixed and how.
 2. Do the work and pass the [verification tools](VerificationTools.md).
@@ -172,7 +173,7 @@ When a decision the user must make comes up during work, `workflow.questions` in
 
 ### 4.11 Autonomous runs
 
-Write the autonomous run log with `uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.0.0 projinit run start <first task> <end>`, `run stop --reason <reason>`, `run resume` and `run end`.
+Write the autonomous run log with `uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.1.0 projinit run start <first task> <end>`, `run stop --reason <reason>`, `run resume` and `run end`.
 
 The range over which the agent carries on the work the user gave without coming back to the user is the autonomous run range.
 
@@ -213,7 +214,7 @@ Ongoing and done records keep **what was done** in a task. Event records keep **
 - The party names are `User`, `Lead` (the main session talking with the user; it is called that even without a team) and worker names.
 - Write an event in the event record (`Events-M<n>.md`) of the **milestone in progress** when it happened (the milestone with a `[~]` task; if none, the milestone of the most recently started task; if on the same day, all of them). Events about work of another milestone go there too, because when the work started matters more. But an event about a task of a later milestone not yet started goes in that milestone's record.
 - Only add events. If one is wrong, do not change it; write a new event that corrects it. Only link targets may be changed ([4.5 Keeping records](#45-keeping-records)).
-- The format is [6.10](#610-event-records), and the steps are the `events` skill ([4.16](#416-procedure-skills)). `uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.0.0 projinit event add <kind> <summary> --task <task ID>` picks the milestone and the number, writes it, and tells the event ID it made.
+- The format is [6.10](#610-event-records), and the steps are the `events` skill ([4.16](#416-procedure-skills)). `uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.1.0 projinit event add <kind> <summary> --task <task ID>` picks the milestone and the number, writes it, and tells the event ID it made.
 
 ### 4.15 Facts list
 
@@ -223,7 +224,7 @@ Decisions in done records keep what was decided in that task, but as tasks pile 
 - When finishing a task, pick from its decisions; add a preference the user states as soon as it comes up. Write an event ID or task ID as the basis; a preference must have an event ID.
 - Read the valid items when you start a task and when you review a report.
 - When something changes, do not change or delete the old item; add a new item and change only the old item's state to `Replaced, S<new number>`. What was true since when stays visible.
-- The format is [6.11](#611-facts-list), and the steps are the `facts` skill ([4.16](#416-procedure-skills)). `uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.0.0 projinit fact add` writes a new item, and `fact replace` writes a replacement.
+- The format is [6.11](#611-facts-list), and the steps are the `facts` skill ([4.16](#416-procedure-skills)). `uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.1.0 projinit fact add` writes a new item, and `fact replace` writes a replacement.
 
 ### 4.16 Procedure skills
 

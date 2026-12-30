@@ -16,7 +16,7 @@
 ## Verification
 
 ```text
-uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.0.0 projinit check
+uvx --from git+https://github.com/qazcdesnu/ProjInit@v1.1.0 projinit check
 ```
 
 <!-- Write the result. -->
